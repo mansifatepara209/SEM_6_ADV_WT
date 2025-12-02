@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" placeholder="enter key" onkeydown="OnKeyDown()" onkeypress="OnKeyPress()" onkeyup="OnKeyUp()">
+    <p id="msg"></p>
+</body>
+<script>
+    function OnKeyDown() {
+        document.getElementById('msg').innerHTML = "OnKeyDown trigger fired!!";
+    }
+    function OnKeyUp() {
+        document.getElementById('msg').innerHTML = "OnKeyUp trigger fired!!";
+    }
+    function OnKeyPress() {
+        document.getElementById('msg').innerHTML = 'OnKeyPress tigger fired!!';
+    }
+</script>
+
+</html>

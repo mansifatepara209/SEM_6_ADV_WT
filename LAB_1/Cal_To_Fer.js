@@ -1,0 +1,5 @@
+let c = 100;
+
+let f = (c*(9/5)) + 32;
+
+console.log(f); //212

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Operation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f3f6;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 420px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            box-shadow: 0px 0px 5px rgba(0, 123, 255, 0.4);
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #007bff;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            margin-top: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .edit {
+            background: #28a745;
+        }
+
+        .edit:hover {
+            background: #1f7b33;
+        }
+
+        .delete {
+            background: #dc3545;
+        }
+
+        .delete:hover {
+            background: #a71d2a;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>CRUD Operation</h2>
+
+        <label>Name</label>
+        <input type="text" id="name" placeholder="Enter name">
+        <p id="alertmsg"></p>
+        <button onclick="addUser()">Save</button>
+
+        <table id="usertable">
+            <tr>
+                <th>Name</th>
+                <th>Action</th>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+
+        let users = [];
+        let editIndex = -1;
+
+        function addUser() {
+            let name = document.getElementById("name").value.trim();
+
+            if (name === "") {
+                document.getElementById('alertmsg').innerHTML = "Please enter name!!";
+                return;
+            }
+
+            if (editIndex === -1) {
+                users.push({ name });
+            } else {
+                users[editIndex].name = name;
+                editIndex = -1;
+            }
+
+            document.getElementById("name").value = "";
+            getUser();
+        }
+
+        function getUser() {
+            const table = document.getElementById('usertable');
+
+            table.innerHTML = `
+                <tr>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+            `;
+
+            users.forEach((user, index) => {
+                table.innerHTML += `
+                    <tr>
+                        <td>${user.name}</td>
+                        <td>
+                            <button class="action-btn edit" onclick="editUser(${index})">Edit</button>
+                            <button class="action-btn delete" onclick="deleteUser(${index})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function editUser(index) {
+            document.getElementById('name').value = users[index].name;
+            editIndex = index;
+        }
+
+        function deleteUser(index) {
+            users.splice(index, 1);
+            getUser();
+        }
+
+    </script>
+
+</body>
+
+</html>

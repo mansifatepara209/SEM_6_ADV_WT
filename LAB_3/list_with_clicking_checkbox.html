@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkbox Selected Values</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f8ff;
+            /* light blue background */
+        }
+
+        h2 {
+            text-align: center;
+            color: #003366;
+            margin-top: 20px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .checkbox-container label {
+            background-color: #e0f7fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        #selectedValues {
+            text-align: center;
+            margin-top: 30px;
+            margin-left: 400px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+            background-color: #007bff;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Select Roll Numbers</h2>
+
+    <div class="checkbox-container">
+        <label><input type="checkbox" value="101">101</label>
+        <label><input type="checkbox" value="102">102</label>
+        <label><input type="checkbox" value="103">103</label>
+        <label><input type="checkbox" value="104">104</label>
+        <label><input type="checkbox" value="105">105</label>
+        <label><input type="checkbox" value="106">106</label>
+        <label><input type="checkbox" value="107">107</label>
+        <label><input type="checkbox" value="108">108</label>
+        <label><input type="checkbox" value="109">109</label>
+        <label><input type="checkbox" value="110">110</label>
+    </div>
+    <div id="selectedValues">Selected: None</div>
+
+    <script>
+        const checkboxes = document.querySelectorAll('.checkbox-container input[type="checkbox"]');
+        const display = document.getElementById('selectedValues');
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                const selected = [];
+                checkboxes.forEach(box => {
+                    if (box.checked) {
+                        selected.push(box.value);
+                    }
+                });
+
+                display.textContent = selected.length > 0 ? 'Selected: ' + selected.join(', ') : 'Selected: None';
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

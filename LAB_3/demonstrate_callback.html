@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demmonstrate_Callback</title>
+</head>
+<body>
+    <h3>Callback Demo - Open Console</h3>
+
+    <script>
+        function greetUser(name, callback) {
+            console.log("Processing...");
+
+            setTimeout(function () {
+                console.log("Hello " + name);
+                callback();
+            }, 2000);
+        }
+
+        function afterGreeting() {
+            console.log("Greeting completed successfully!");
+        }
+
+        greetUser("Mansi", afterGreeting);
+    </script>
+</body>
+</html>

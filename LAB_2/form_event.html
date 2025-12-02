@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form_Event</title>
+</head>
+<body>
+    <div>
+        <label>name: </label>
+        <input type="text" onfocus="OnFocus()" onblur="OnBlur()">
+        <p id="msg"></p>
+    </div>
+    <script>
+        function OnFocus(){
+            document.getElementById('msg').innerHTML = 'name field is focus!!';
+        }
+        function OnBlur(){
+            document.getElementById('msg').innerHTML =  'name field is blur!!';
+        }
+    </script>
+</body>
+</html>
